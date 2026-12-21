@@ -187,9 +187,11 @@ dialog form { display: grid; gap: 1rem; } dialog .acoes { justify-content: flex-
 .demo { display: flex; flex-wrap: wrap; gap: .7rem; justify-content: center; } .demo p { width: 100%; text-align: center; }
 
 /* estrutura */
-.barra { background: var(--papel); border-bottom: 4px solid var(--cor); display: flex; align-items: center; gap: .4rem 1rem; padding: .4rem max(1rem, (100vw - 1100px) / 2); }
-.barra img { height: 62px; } .barra a { font-weight: 800; text-decoration: none; } .barra span { margin-right: auto; font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.barra button { background: none; border: 0; min-height: 44px; font-size: .92rem; text-decoration: underline; text-underline-offset: .25em; flex: none; }
+.barra { position: relative; background: #050c0c; border-bottom: 2px solid var(--luz); box-shadow: 0 0 22px color-mix(in srgb, var(--luz) 45%, transparent); display: flex; align-items: center; gap: .6rem; padding: .55rem max(1rem, (100vw - 1100px) / 2); }
+.barra img { height: 56px; } .barra a { font-weight: 800; text-decoration: none; }
+.marca-h { display: flex; align-items: center; gap: .6rem; } .marca-h i { width: 62px; height: 54px; background: var(--logo) -7.5px -1.6px / 78.7px auto no-repeat; } .marca-h b { font-size: .92rem; line-height: 1.15; font-weight: 600; font-stretch: 125%; letter-spacing: .08em; text-transform: uppercase; }
+.quem { margin: 0 auto 0 .3rem; padding-left: .9rem; border-left: 1px solid var(--borda); font-weight: 650; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.barra button { display: flex; align-items: center; gap: .5rem; min-height: 44px; padding: 0 1rem; border: 1px solid var(--borda); border-radius: 14px; background: linear-gradient(#152220, #0b1413); font-size: .95rem; font-weight: 600; flex: none; } .barra button .ic { margin: 0; width: 20px; height: 20px; } .barra button:hover { border-color: var(--luz); }
 .tela { width: min(680px, 100% - 2rem); margin: 1.4rem auto 6.5rem; display: grid; gap: 1.2rem; }
 .tela > * { min-width: 0; }
 .abas { position: fixed; inset: auto 0 0; background: var(--papel); border-top: 1px solid var(--linha); display: flex; justify-content: center; padding-bottom: env(safe-area-inset-bottom); z-index: 5; }
@@ -366,6 +368,51 @@ dialog { background: var(--papel); border: 1px solid color-mix(in srgb, var(--lu
 .dia.faltou .anilha { background: none; } .abas a[aria-current] { color: #fff; }
 .imagem img { background: var(--campo); }
 .marca-ex input { appearance: none; border: 2px solid var(--luz); border-radius: 10px; background: var(--campo); } .marca-ex input:checked { background: var(--cor) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23062420' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 76% no-repeat; }
+
+/* padrão do app por dentro: vidro escuro, contorno de luz e academia ao fundo */
+body::before { content: ''; position: fixed; inset: 0; z-index: -1; background: url(data:image/webp;base64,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) 50% 0 / cover no-repeat; }
+.tela { width: min(820px, 100% - 2rem); margin-bottom: 8rem; }
+.cartao, .mes, .semana, .lista, .bloco, .vazio, dialog { background: linear-gradient(165deg, #182624, #0c1514 55%, #0a1211); border: 1px solid color-mix(in srgb, var(--luz) 38%, #2a3836); }
+.icone { border: 1.5px solid var(--luz); border-radius: 13px; background: radial-gradient(circle at 50% 120%, color-mix(in srgb, var(--cor) 45%, transparent), #0b1615 70%); } .icone:disabled { opacity: .35; cursor: default; }
+.titulo h2 .ic { display: inline-block; vertical-align: -.25em; margin: 0 .6rem 0 0; } .com-ic { display: flex; align-items: center; gap: .6rem; } .com-ic .ic { flex: none; margin: 0; width: 22px; height: 22px; color: var(--luz); }
+.trilha [aria-current=date] .passo { box-shadow: 0 0 14px color-mix(in srgb, var(--luz) 75%, transparent); } .trilha li:not(:last-child)::before { height: 2.5px; } .passo { color: #fff; background: #0a1615; }
+/* letras dos treinos: anel de luz */
+.anilha, .anilha.p1, .anilha.p2, .anilha.p3, .anilha.p4, .anilha.p5 { background: #0a1615; color: #fff; box-shadow: inset 0 0 0 2.5px var(--luz); }
+.seletor .anilha { opacity: 1; box-shadow: inset 0 0 0 2px #7d8d8a; color: #c9d4d2; } .seletor .anilha[aria-pressed=true] { color: #fff; outline: 2.5px solid var(--luz); outline-offset: 3px; background: radial-gradient(circle at 50% 80%, var(--cor), color-mix(in srgb, var(--cor) 45%, #04201c) 75%); box-shadow: 0 0 20px 5px color-mix(in srgb, var(--luz) 45%, transparent); }
+.dia.futuro .anilha { opacity: .75; } .dia.faltou .anilha { color: var(--cinza); box-shadow: inset 0 0 0 1.5px #6d7c79; }
+/* treino do dia */
+.treino-dia { background: linear-gradient(#0c1716, #0a1211); border: 1.5px solid color-mix(in srgb, var(--luz) 70%, transparent); border-radius: 20px; gap: .8rem; } .treino-dia header { position: relative; margin-bottom: .2rem; background: linear-gradient(150deg, #063b33, #04211d 55%, color-mix(in srgb, var(--cor) 42%, #04211d)); border-bottom: 1px solid color-mix(in srgb, var(--luz) 60%, transparent); }
+.treino-dia header::before { content: ''; position: absolute; top: 0; right: 0; width: 310px; max-width: 78%; height: 91px; background: url(data:image/webp;base64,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) 100% 0 / auto 100% no-repeat; -webkit-mask: linear-gradient(90deg, transparent, #000 45%); mask: linear-gradient(90deg, transparent, #000 45%); }
+.treino-dia header > * { position: relative; } .treino-nome { display: flex; align-items: center; gap: 1rem; min-height: 54px; } .treino-nome .ic { flex: none; margin: 0; width: 50px; height: 50px; color: var(--luz); stroke-width: 2.6; } .treino-nome p { text-shadow: 0 0 6px #04211d, 0 0 6px #04211d; }
+.treino-dia .progresso { margin-top: 1.1rem; background: rgb(150 200 192 / .3); } .treino-dia .progresso i { background: var(--luz); box-shadow: 0 0 12px var(--luz); }
+.treino-dia .recado { background: linear-gradient(100deg, #0c3a34, #0a2925); border: 1px solid color-mix(in srgb, var(--luz) 45%, transparent); }
+.exercicios { display: grid; gap: .7rem; } .exercicios li, .exercicios li:first-child { padding: .7rem; border: 1px solid #2f3f3c; border-radius: 16px; background: linear-gradient(165deg, #172422, #0d1615); } .exercicios li.ok { border-color: color-mix(in srgb, var(--luz) 55%, transparent); }
+.ver-fig { background: #1f2c2a; border-radius: 12px; } .ex { gap: .25rem; } .ex-mais:not(:has(p, .ex-acoes)) { display: none; }
+.ex-acoes { gap: .6rem 1.4rem; } .ex-acoes label { display: flex; align-items: center; gap: .5rem; } .ex-acoes input { margin: 0; width: 5.6rem; } .ex-acoes .ic { margin: 0; width: 20px; height: 20px; } .ex-acoes label .ic { color: var(--luz); } .ex-acoes .mini { gap: .5rem; }
+/* menu de baixo: barra solta, com a aba acesa */
+.abas { inset: auto 0 calc(.7rem + env(safe-area-inset-bottom)); width: min(860px, 100% - 1.2rem); margin-inline: auto; padding: 0; overflow: hidden; border: 1px solid #40524f; border-radius: 26px; background: linear-gradient(#16211f, #0a1110); box-shadow: 0 8px 30px #000; } .abas a, .painel .abas a { border: 0; margin: 0; max-width: none; color: #dfe8e6; padding-block: .7rem .65rem; }
+.abas a[aria-current] { color: #fff; background: radial-gradient(90% 90% at 50% 110%, color-mix(in srgb, var(--cor) 75%, transparent), color-mix(in srgb, var(--cor) 16%, transparent)); box-shadow: inset 0 1.5px 0 var(--luz), inset 0 -2px 0 var(--luz); }
+#toast { bottom: 7rem; }
+@media (min-width: 701px) { .painel .abas { position: static; margin-top: 1.2rem; width: min(1100px, 100% - 2rem); border-radius: 18px; justify-content: stretch; } .painel .abas a { flex: 1; } .painel .tela { margin-top: 1.4rem; } }
+@media (max-width: 700px) { .painel .abas { padding: 0; border: 1px solid #40524f; } .painel .tela { margin-bottom: 8rem; } .salvar { bottom: calc(5.6rem + env(safe-area-inset-bottom)); border-radius: 18px; } }
+@media (max-width: 560px) { .barra button span { display: none; } .barra button { padding: 0; width: 44px; justify-content: center; } .marca-h i { width: 50px; height: 43px; background-size: 63.5px auto; background-position: -6px -1.3px; } .marca-h b { font-size: .7rem; } .marca-h { gap: .45rem; } .exercicios li { gap: .7rem; } .treino-dia { padding: .8rem; } .treino-dia header { margin: -.8rem -.8rem 0; padding: 1rem; } .treino-nome .ic { width: 40px; height: 40px; } .treino-nome { gap: .8rem; } }
+
+/* gráficos */
+.grafico { display: grid; gap: 1.1rem; min-width: 0; } .grafico > .titulo { margin: 0; } .ano-nav { display: flex; align-items: center; gap: .6rem; } .ano-nav .icone { width: 44px; height: 44px; } .ano-nav b { font-size: 1.1rem; font-variant-numeric: tabular-nums; }
+.numeros { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; } .numeros div { display: grid; align-content: space-between; } .numeros dt { font-size: .85rem; line-height: 1.25; color: var(--cinza); } .numeros dd { font-size: 1.9rem; line-height: 1.2; font-weight: 800; }
+.barras { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); height: 210px; border-bottom: 0; }
+.barras button { position: relative; display: grid; grid-template-rows: 1.3rem minmax(0, 1fr) 1.6rem; justify-items: center; padding: 0; border: 0; border-radius: 8px; background: none; } .barras button:hover { background: rgb(255 255 255 / .05); }
+.barras .valor { font-size: .82rem; font-weight: 650; font-variant-numeric: tabular-nums; } .barras i { align-self: end; width: min(24px, 100% - 6px); border-radius: 4px 4px 0 0; background: color-mix(in srgb, var(--cor) 58%, #04201c); } .barras .melhor i { background: var(--luz); } .barras small { width: 100%; padding-top: .3rem; border-top: 1px solid #40524f; font-size: .76rem; color: var(--cinza); } .barras .futuro { cursor: default; }
+.barras button { grid-template-areas: 'v' 'b' 'm'; align-content: stretch; }
+.placar { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .9rem; } .placar b { font-size: 2.1rem; line-height: 1.1; font-weight: 850; } .placar span { color: var(--cinza); }
+.linha-g { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: .9rem; padding: 1rem .9rem 0 0; } .eixo { position: relative; width: 2.6rem; height: 190px; } .eixo span { position: absolute; right: 0; transform: translateY(-50%); font-size: .8rem; color: var(--cinza); font-variant-numeric: tabular-nums; }
+.plano { position: relative; height: 190px; } .plano hr { position: absolute; left: 0; right: 0; margin: 0; border: 0; border-top: 1px solid #283634; } .plano svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; } .plano .traco { fill: none; stroke: var(--luz); stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linejoin: round; } .plano .area { fill: var(--luz); opacity: .1; }
+.ponto { position: absolute; width: 28px; height: 28px; margin: -14px 0 0 -14px; padding: 0; border: 0; background: none; } .ponto::before { content: ''; position: absolute; inset: 9px; border-radius: 50%; background: var(--luz); box-shadow: 0 0 0 2px #0c1514; } .ponto:hover::before, .ponto:focus::before { inset: 7px; } .ponto b { position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%); font-size: .85rem; } .ponto:hover b, .ponto:focus b { visibility: hidden; }
+.datas { grid-column: 2; display: flex; justify-content: space-between; padding-top: .5rem; margin-inline: -.6rem; font-size: .8rem; color: var(--cinza); }
+[data-dica]:hover::after, [data-dica]:focus::after { content: attr(data-dica); position: absolute; z-index: 2; bottom: calc(100% - .1rem); left: 50%; transform: translateX(-50%); width: max-content; padding: .35rem .6rem; border: 1px solid var(--luz); border-radius: 10px; background: #04110f; color: #fff; font-size: .85rem; font-weight: 600; white-space: nowrap; pointer-events: none; }
+.barras :nth-child(-n+3)::after, .ponto.esq::after { left: 0 !important; transform: none !important; } .barras :nth-child(n+10)::after, .ponto.dir::after { left: auto !important; right: 0; transform: none !important; }
+.so-ano { font-size: 1.3rem; font-weight: 800; color: var(--luz); }
+@media (max-width: 560px) { .quem { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; font-size: .88rem; line-height: 1.2; } .abas a { font-size: .76rem; } }
 </style>
 </head>
 <body>
@@ -554,7 +601,15 @@ function dadosDemo() {
     const dia = new Date(iso(d) + 'T12:00').getDay(), tr = t.find(x => x.dias.includes(dia));
     if (tr && d % 9 !== 4) registros.push({ aluno_id: 2, data: iso(d), treino_id: tr.id, treino_nome: tr.nome, concluido: true, feitos: Object.fromEntries(tr.exercicios.map(e => [e.id, { ok: true, carga: e.carga }])) });
   }
-  const avaliacoes = [[90, 82.4, 92, 34, 98], [45, 80.9, 89.5, 35, 99.5], [5, 79.8, 87, 36, 101]].map(([d, peso, cintura, braco, torax], i) => ({ id: i + 1, aluno_id: 2, data: iso(d), obs: '',
+  // Resto do ano: começa devagar, para nas férias de julho e engrena, com as cargas subindo aos poucos.
+  const ritmo = [2, 3, 4, 3, 4, 5, 2, 4, 5, 5, 5, 5];
+  for (let d = 23; d <= 340; d++) {
+    const data = iso(d), dia = new Date(data + 'T12:00').getDay(), tr = t.find(x => x.dias.includes(dia));
+    if (!tr || (dia * 5 + Math.floor(d / 7)) % 6 >= ritmo[data.slice(5, 7) - 1]) continue;
+    const carga = c => { const n = parseInt(c), passo = n >= 20 ? 2 : 1; return n ? `${Math.max(passo, Math.round(n * (1 - .38 * d / 340) / passo) * passo)} kg` : ''; };
+    registros.push({ aluno_id: 2, data, treino_id: tr.id, treino_nome: tr.nome, concluido: true, feitos: Object.fromEntries(tr.exercicios.map(e => [e.id, { ok: true, carga: carga(e.carga) }])) });
+  }
+  const avaliacoes = [[330, 86.2, 98, 32, 95], [245, 85.1, 96.5, 32.5, 96], [165, 83.6, 94, 33, 97], [90, 82.4, 92, 34, 98], [45, 80.9, 89.5, 35, 99.5], [5, 79.8, 87, 36, 101]].map(([d, peso, cintura, braco, torax], j, _, i = j - 3) => ({ id: j + 1, aluno_id: 2, data: iso(d), obs: '',
     valores: { peso, altura: 176, cintura, torax, braco_d: braco, braco_e: braco - 0.5, coxa_d: 55 + i, d_peitoral: 14 - i, d_axilar: 16 - i,
       d_triceps: 13 - i, d_subescapular: 18 - i, d_abdominal: 26 - 2 * i, d_suprailiaca: 20 - 2 * i, d_coxa: 17 - i } }));
   const uteis = Array.from({ length: 10 }, (_, i) => iso(-1 - i)).filter(d => ![0, 6].includes(new Date(d + 'T12:00').getDay()));
@@ -608,10 +663,15 @@ const confirmar = async (titulo, texto, botao) => await dialogo(h`<h2>${titulo}<
 
 // Ícones do menu de baixo no celular.
 const TRACOS = {
+  cadeado: 'M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3M12 14.5v2', sair: 'M10 4H5v16h5M15 8l4 4-4 4M9.5 12H19', info: 'M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18M12 11v5M12 7.6v.1', chama: 'M12 3c.6 3.4 5.5 5.6 5.5 10.8A5.5 5.5 0 0 1 12 20a5.5 5.5 0 0 1-5.5-5.8c0-2.4 1.3-3.8 2.3-5 .2 1.7.9 2.5 1.7 2.8C10.3 9 10.5 5.5 12 3z',
   hoje: 'M3 9v6M6 7v10M18 7v10M21 9v6M6 12h12', semana: 'M4 6h16M4 12h16M4 18h16', mes: 'M4 5h16v15H4zM4 10h16M9 3v4M15 3v4', agenda: 'M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18M12 7v5l3 2',
   avaliacoes: 'M5 20V11M12 20V4M19 20v-6M2 20h20', alunos: 'M12 12a4 4 0 1 0 0-8a4 4 0 0 0 0 8M4 21c0-4 3.5-6 8-6s8 2 8 6', pedidos: 'M4 5h16v11H10l-6 4z', modelos: 'M6 4h12v17H6zM9 9h6M9 13h6', site: 'M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18M3 12h18M12 3c4 4 4 14 0 18c-4-4-4-14 0-18',
 };
 const icone = n => h`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${TRACOS[n]}"/></svg>`;
+
+/* topo do app: emblema ao lado do nome, quem entrou e os botões */
+const barra = (eu, dica) => h`<header class="barra"><a href="/" aria-label="${dica}">${eu.site.logo && /logo\.webp$|^data:image\/webp/.test(eu.site.logo) ? h`<span class="marca-h" style="--logo:url(${eu.site.logo})"><i></i><b>Fitness<br>Academia</b></span>` : eu.site.logo ? h`<img src="${eu.site.logo}" alt="">` : eu.site.nome}</a><span class="quem">${eu.usuario.nome}</span>
+    <button data-a="senha" aria-label="Trocar senha">${icone('cadeado')}<span>Trocar senha</span></button><button data-a="sair" aria-label="Sair">${icone('sair')}<span>Sair</span></button></header>`;
 
 /* entrada do app: logotipo cromado com brilho e cartão com luz neon */
 const LOGO_ENTRADA = IMG.logo;
@@ -952,7 +1012,103 @@ function figura(nome) {
 return { figura, musculo };
 })();
 
+const { graficoAno, graficoEvolucao } = (() => {
+// Gráficos do aluno: o ano de treinos e a evolução. Usados na área do aluno e no painel.
+
+
+const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+const treinos = n => `${n} ${n === 1 ? 'treino' : 'treinos'}`;
+const segunda = d => somar(d, -((deIso(d).getDay() + 6) % 7));
+let ctxAno, ctxEvo, ano, evo = { tipo: 'corpo', corpo: 'peso', carga: null };
+
+/* ---------- o ano ---------- */
+function graficoAno(ctx) {
+  if (ctx) { ctxAno = ctx; ano = null; }
+  const feitos = [...new Set(ctxAno.registros.filter(r => r.concluido).map(r => r.data))].sort(), atual = Number(hoje().slice(0, 4));
+  if (!feitos.length) return h`<section class="cartao" data-grafico="ano"><h2>Seu ano de treinos</h2><p>O gráfico aparece aqui depois do primeiro treino concluído.</p></section>`;
+  const primeiro = Number(feitos[0].slice(0, 4)), ultimo = Math.max(atual, Number(feitos.at(-1).slice(0, 4)));
+  ano ??= feitos.some(d => d.startsWith(atual)) ? atual : Number(feitos.at(-1).slice(0, 4));
+  const doAno = feitos.filter(d => d.startsWith(ano)), meses = MESES.map((_, i) => doAno.filter(d => Number(d.slice(5, 7)) === i + 1).length), max = Math.max(...meses, 1);
+  const melhores = MESES.filter((_, i) => meses[i] && meses[i] === max), lista = new Intl.ListFormat('pt-BR').format(melhores);
+  // Média desde o primeiro treino do ano, para quem começou no meio do ano não sair prejudicado.
+  const fim = ano === atual ? hoje() : `${ano}-12-31`, semanas = doAno.length ? Math.max(1, (deIso(fim) - deIso(doAno[0])) / 6048e5) : 1;
+  const set = [...new Set(doAno.map(segunda))]; let sequencia = 0, corrida = 0;
+  set.forEach((s, i) => { corrida = i && somar(set[i - 1], 7) === s ? corrida + 1 : 1; sequencia = Math.max(sequencia, corrida); });
+  return h`<section class="cartao grafico" data-grafico="ano"><div class="titulo"><h2>${ctxAno.titulo ?? 'Seu ano de treinos'}</h2>
+      ${primeiro === ultimo ? h`<b class="so-ano">${ano}</b>` : h`<div class="ano-nav"><button class="icone" data-g="ano" data-v="-1" aria-label="Ano anterior" ${ano > primeiro ? '' : 'disabled'}>‹</button><b>${ano}</b><button class="icone" data-g="ano" data-v="1" aria-label="Próximo ano" ${ano < ultimo ? '' : 'disabled'}>›</button></div>`}</div>
+    <dl class="numeros"><div><dt>Treinos no ano</dt><dd>${doAno.length}</dd></div><div><dt>Média por semana</dt><dd>${num(doAno.length / semanas)}</dd></div><div><dt>Recorde de semanas seguidas</dt><dd>${sequencia}</dd></div></dl>
+    <div class="barras" role="group" aria-label="Treinos concluídos em cada mês de ${ano}">${meses.map((n, i) => {
+      const id = `${ano}-${String(i + 1).padStart(2, '0')}`, futuro = id > hoje().slice(0, 7);
+      return h`<button data-a="irMes" data-v="${id}" class="${melhores.includes(MESES[i]) && 'melhor'} ${futuro && 'futuro'}" data-dica="${maiuscula(MESES[i])}: ${treinos(n)}" aria-label="${MESES[i]}: ${treinos(n)}. Ver no calendário"><span class="valor">${futuro ? '' : n}</span><i style="height:${n / max * 100}%"></i><small>${MESES[i].slice(0, 3)}</small></button>`;
+    })}</div>
+    <p class="nota">${doAno.length > 0 && h`${melhores.length > 1 ? 'Melhores meses' : 'Melhor mês'}: <b>${lista}</b>, com ${treinos(max)}. `}Toque em um mês para ver no calendário.</p></section>`;
+}
+
+/* ---------- a evolução ---------- */
+const CORPO = [['peso', 'Peso', 'kg'], ['gordura', 'Gordura', '%'], ['magra', 'Massa magra', 'kg'], ['gorda', 'Massa gorda', 'kg'], ['imc', 'IMC', ''], ['cintura', 'Cintura', 'cm'], ['abdomen', 'Abdômen', 'cm'],
+  ['quadril', 'Quadril', 'cm'], ['torax', 'Tórax', 'cm'], ['ombros', 'Ombros', 'cm'], ['braco_d', 'Braço direito', 'cm'], ['braco_e', 'Braço esquerdo', 'cm'], ['coxa_d', 'Coxa direita', 'cm'], ['coxa_e', 'Coxa esquerda', 'cm'],
+  ['panturrilha_d', 'Panturrilha direita', 'cm'], ['panturrilha_e', 'Panturrilha esquerda', 'cm']];
+function seriesCorpo() {
+  const lista = [...ctxEvo.avaliacoes].reverse().map(a => ({ data: a.data, v: { ...a.valores, ...calcular(a.valores, ctxEvo.pessoa, a.data) } }));
+  return CORPO.map(([id, nome, un]) => ({ id, nome, un, pontos: lista.filter(a => a.v[id] != null).map(a => ({ data: a.data, valor: a.v[id], quando: fmt(a.data) })) })).filter(s => s.pontos.length);
+}
+// Maior carga anotada em cada mês, juntando o mesmo exercício de fichas diferentes.
+function seriesCarga() {
+  const nomes = new Map(ctxEvo.fichas.flatMap(f => f.treinos.flatMap(t => t.exercicios.map(e => [e.id, e.nome])))), por = new Map();
+  for (const r of [...ctxEvo.registros].reverse()) for (const [id, f] of Object.entries(r.feitos)) {
+    const nome = nomes.get(id), valor = parseFloat(/\d+(?:[.,]\d+)?/.exec(f.carga ?? '')?.[0].replace(',', '.'));
+    if (!nome || !f.ok || !(valor > 0)) continue;
+    const m = r.data.slice(0, 7), s = por.get(nome) ?? por.set(nome, new Map()).get(nome);
+    if (!(s.get(m)?.valor >= valor)) s.set(m, { data: m + '-15', valor, quando: maiuscula(fmt(m + '-15', { month: 'long', year: 'numeric' })) });
+  }
+  return [...por].map(([nome, s]) => ({ id: nome, nome, un: 'kg', pontos: [...s.values()].slice(-12) }));
+}
+function escala(min, max) { // até 5 linhas em números redondos
+  if (min === max) { min -= 1; max += 1; }
+  const bruto = (max - min) / 3, p = 10 ** Math.floor(Math.log10(bruto)), passo = [1, 2, 5, 10].map(x => x * p).find(x => x >= bruto);
+  const de = Math.floor(min / passo) * passo, n = Math.ceil((max - de) / passo - 1e-9);
+  return Array.from({ length: n + 1 }, (_, i) => de + i * passo);
+}
+function graficoEvolucao(ctx) {
+  if (ctx) ctxEvo = ctx;
+  const grupos = { corpo: seriesCorpo(), carga: seriesCarga() };
+  if (!grupos.corpo.length && !grupos.carga.length) return '';
+  const tipo = grupos[evo.tipo].length ? evo.tipo : evo.tipo === 'corpo' ? 'carga' : 'corpo', series = grupos[tipo];
+  const s = series.find(x => x.id === evo[tipo]) ?? series[0], p = s.pontos, un = s.un && (s.un === '%' ? '%' : ' ' + s.un);
+  const ini = p[0], ult = p.at(-1), dif = Math.abs(ult.valor - ini.valor) < .05 ? 0 : ult.valor - ini.valor;
+  const linhas = escala(Math.min(...p.map(x => x.valor)), Math.max(...p.map(x => x.valor))), de = linhas[0], ate = linhas.at(-1), t0 = deIso(ini.data), tt = deIso(ult.data) - t0 || 1;
+  const xy = p.map(x => ({ ...x, x: p.length > 1 ? (deIso(x.data) - t0) / tt * 100 : 50, y: 100 - (x.valor - de) / (ate - de) * 100 }));
+  const curta = d => fmt(d, tipo === 'carga' ? { month: 'short', year: '2-digit' } : { day: '2-digit', month: '2-digit', year: '2-digit' }).replace('. de ', '/').replace(' de ', '/');
+  return h`<section class="cartao grafico" data-grafico="evolucao"><h2>${ctxEvo.titulo ?? 'Sua evolução'}</h2>
+    ${grupos.corpo.length > 0 && grupos.carga.length > 0 && h`<div class="opcoes" role="group" aria-label="O que mostrar"><button data-g="tipo" data-v="corpo" aria-pressed="${tipo === 'corpo'}">Corpo</button><button data-g="tipo" data-v="carga" aria-pressed="${tipo === 'carga'}">Cargas</button></div>`}
+    <label class="campo">${tipo === 'corpo' ? 'Medida' : 'Exercício'}<select data-g-serie="${tipo}">${series.map(x => h`<option value="${x.id}" ${x === s ? 'selected' : ''}>${x.nome}</option>`)}</select></label>
+    <div class="placar"><b>${num(ult.valor)}${un}</b>${p.length > 1 && h`<span>${dif ? `${dif > 0 ? '+' : '-'}${num(Math.abs(dif))}${un}` : 'Sem mudança'} desde ${tipo === 'carga' ? fmt(ini.data, { month: 'long', year: 'numeric' }) : fmt(ini.data)}</span>`}</div>
+    <div class="linha-g" role="group" aria-label="${s.nome} ao longo do tempo"><div class="eixo" aria-hidden="true">${linhas.map(v => h`<span style="top:${100 - (v - de) / (ate - de) * 100}%">${num(v, 2)}</span>`)}</div>
+      <div class="plano">${linhas.map(v => h`<hr style="top:${100 - (v - de) / (ate - de) * 100}%">`)}
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${p.length > 1 && h`<path class="area" d="M${xy[0].x} 100L${xy.map(o => `${o.x} ${o.y}`).join('L')}L100 100Z"/><path class="traco" d="M${xy.map(o => `${o.x} ${o.y}`).join('L')}"/>`}</svg>
+        ${xy.map((o, i) => h`<button type="button" class="ponto ${o.x > 70 ? 'dir' : o.x < 30 ? 'esq' : ''}" style="left:${o.x}%;top:${o.y}%" data-dica="${o.quando}: ${num(o.valor)}${un}" aria-label="${o.quando}: ${num(o.valor)}${un}">${(i === 0 || i === xy.length - 1) && p.length > 1 && h`<b>${num(o.valor)}</b>`}</button>`)}</div>
+      <div class="datas" aria-hidden="true"><span>${curta(ini.data)}</span>${p.length > 1 && h`<span>${curta(ult.data)}</span>`}</div></div>
+    <p class="nota">${p.length < 2 ? 'Com a próxima marcação, a linha da evolução aparece aqui.' : tipo === 'carga' ? 'Maior carga anotada em cada mês. Toque nos pontos para ver os valores.' : 'Toque nos pontos para ver o valor de cada avaliação.'}</p></section>`;
+}
+
+const redesenhar = (el, novo) => { const lugar = el.closest('[data-grafico]'); lugar.outerHTML = novo; };
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-g]');
+  if (!b) return;
+  if (b.dataset.g === 'ano') { ano += Number(b.dataset.v); redesenhar(b, graficoAno()); } else { evo.tipo = b.dataset.v; redesenhar(b, graficoEvolucao()); }
+});
+document.addEventListener('change', e => {
+  if (!e.target.matches('[data-g-serie]')) return;
+  evo[e.target.dataset.gSerie] = e.target.value;
+  redesenhar(e.target, graficoEvolucao());
+  document.querySelector('[data-g-serie]').focus();
+});
+
+return { graficoAno, graficoEvolucao };
+})();
+
 const Aluno = (() => {
+
 
 
 
@@ -965,8 +1121,7 @@ const registro = (d, id) => dados.registros.find(r => r.data === d && r.treino_i
 
 async function iniciar(el, sessao) {
   app = el; eu = sessao;
-  app.innerHTML = h`<header class="barra"><a href="/">${eu.site.logo ? h`<img src="${eu.site.logo}" alt="${eu.site.nome}">` : eu.site.nome}</a><span>${eu.usuario.nome}</span>
-    <button data-a="senha">Trocar senha</button><button data-a="sair">Sair</button></header>
+  app.innerHTML = h`${barra(eu, 'Ir para o site')}
     <main class="tela"></main><nav class="abas" aria-label="Seções"></nav>`;
   app.addEventListener('click', clicar);
   app.addEventListener('change', mudar);
@@ -1009,11 +1164,11 @@ function linhaSemana() {
   const feito = d => dados.registros.find(r => r.data === d && r.concluido);
   const passos = dias.map(d => ({ d, r: feito(d), prev: treinosEm(dados.fichas, d)[0] })), n = passos.filter(p => p.r).length, meta = passos.filter(p => p.prev || p.r).length;
   const antes = Array.from({ length: 7 }, (_, i) => somar(inicio, i - 7)).filter(feito).length;
-  return h`<section class="cartao trilha"><div class="titulo"><h2>${inicio <= hoje() && hoje() <= dias[6] ? 'Sua semana' : `Semana de ${fmt(inicio, { day: '2-digit', month: '2-digit' })}`}</h2><p><b>${n}</b> de ${meta} treinos</p></div>
+  return h`<section class="cartao trilha"><div class="titulo"><h2>${icone('mes')}${inicio <= hoje() && hoje() <= dias[6] ? 'Sua semana' : `Semana de ${fmt(inicio, { day: '2-digit', month: '2-digit' })}`}</h2><p><b>${n}</b> de ${meta} treinos</p></div>
     <ol>${passos.map(({ d, r, prev }, i) => {
       const estado = r ? 'feito' : !prev ? 'folga' : d < hoje() ? 'faltou' : 'futuro', nome = r?.treino_nome ?? prev?.nome;
       return h`<li class="${estado} ${r && passos[i + 1]?.r && 'liga'}"><button data-a="dia" data-v="${d}" aria-current="${d === dia ? 'date' : 'false'}" aria-label="${DIAS[deIso(d).getDay()]}: ${{ feito: `${nome} concluído`, folga: 'descanso', faltou: `${nome} não registrado`, futuro: nome }[estado]}"><small>${DIAS[deIso(d).getDay()].slice(0, 3)}</small>${r ? CHECK : h`<span class="passo">${nome ? letra(nome) : ''}</span>`}<i>${r ? 'ok' : d === hoje() ? 'hoje' : estado === 'folga' ? 'folga' : ''}</i></button></li>`;
-    })}</ol>${antes > 0 && h`<p class="nota">Na semana anterior: ${antes} ${antes === 1 ? 'treino feito' : 'treinos feitos'}.</p>`}</section>`;
+    })}</ol>${antes > 0 && h`<p class="nota com-ic">${icone('info')}Na semana anterior: ${antes} ${antes === 1 ? 'treino feito' : 'treinos feitos'}.</p>`}</section>`;
 }
 
 function telaDia() {
@@ -1031,21 +1186,21 @@ function telaDia() {
 
   const r = registro(dia, t.id), feitos = t.exercicios.filter(e => r?.feitos[e.id]?.ok).length;
   return h`${topo}${linhaSemana()}${seletor}
-    <section class="treino-dia"><header><h2>${t.nome}</h2><p>${t.foco}</p>${!previstos.includes(t) && h`<p class="nota">Este treino não está programado para este dia.</p>`}
+    <section class="treino-dia"><header><div class="treino-nome">${icone('hoje')}<div><h2>${t.nome}</h2><p>${t.foco}</p></div></div>${!previstos.includes(t) && h`<p class="nota">Este treino não está programado para este dia.</p>`}
       <div class="progresso"><i style="width:${r?.concluido ? 100 : feitos / t.exercicios.length * 100}%"></i></div><p class="conta">${r?.concluido ? 'Treino concluído' : `${feitos} de ${t.exercicios.length} exercícios`}</p></header>
-    ${f.obs && h`<p class="recado">${f.obs}</p>`}
+    ${f.obs && h`<p class="recado com-ic">${icone('chama')}${f.obs}</p>`}
     <ol class="exercicios">${t.exercicios.map(e => {
       const m = r?.feitos[e.id] ?? {}, ultima = ultimaCarga(e.id);
       const fig = figura(e.nome), mus = musculo(e.nome);
       return h`<li class="${m.ok && 'ok'} ${!fig && 'sem-fig'}">${fig && h`<button class="ver-fig" data-a="ampliar" data-v="${e.id}" aria-label="Ver o movimento de ${e.nome}">${cru(fig)}</button>`}<label class="marca-ex"><input type="checkbox" data-ex="${e.id}" ${m.ok ? 'checked' : ''} ${futuro ? 'disabled' : ''} aria-label="${e.nome} feito"></label>
         <div class="ex"><h3>${e.nome}</h3>${mus && h`<p class="musculo">${mus}</p>`}
           <p class="serie">${[e.series, e.reps].filter(Boolean).join(' × ')}${e.carga && h`<span>${e.carga}</span>`}</p>
-</div><div class="ex-mais">${e.obs && h`<p class="obs">${e.obs}</p>`}
+          </div><div class="ex-mais">${e.obs && h`<p class="obs">${e.obs}</p>`}
           <div class="ex-acoes">
-            <label>Carga usada <input data-carga="${e.id}" value="${m.carga}" placeholder="${ultima ?? e.carga}" maxlength="30" ${futuro ? 'disabled' : ''}></label>
-            ${parseInt(e.descanso) > 0 && h`<button class="mini" data-a="descanso" data-v="${e.descanso}">Descanso ${e.descanso}</button>`}
+            <label>${icone('hoje')}Carga usada <input data-carga="${e.id}" value="${m.carga}" placeholder="${ultima ?? e.carga}" maxlength="30" ${futuro ? 'disabled' : ''}></label>
+            ${parseInt(e.descanso) > 0 && h`<button class="mini" data-a="descanso" data-v="${e.descanso}">${icone('agenda')}<span>Descanso ${e.descanso}</span></button>`}
             ${e.video && h`<a class="mini" href="${e.video}" target="_blank" rel="noopener">Ver vídeo</a>`}
-          </div>${ultima && h`<p class="nota">Da última vez: ${ultima}</p>`}</div></li>`;
+            ${ultima && h`<p class="nota">Da última vez: ${ultima}</p>`}</div></div></li>`;
     })}</ol>
     ${futuro ? h`<p class="nota">Você poderá marcar os exercícios quando chegar o dia.</p>`
       : r?.concluido ? h`<div class="concluido"><strong>Treino concluído</strong><button class="mini" data-a="concluir" data-v="">Desfazer</button></div>`
@@ -1065,12 +1220,12 @@ function telaSemana() {
 }
 function telaMes() {
   const feitos = dados.registros.filter(r => r.concluido && r.data.startsWith(mes)).length;
-  return h`${calendario({ mes, fichas: dados.fichas, registros: dados.registros, clicavel: true })}<p class="total"><b>${feitos}</b> ${feitos === 1 ? 'treino concluído' : 'treinos concluídos'} neste mês</p>`;
+  return h`${calendario({ mes, fichas: dados.fichas, registros: dados.registros, clicavel: true })}<p class="total"><b>${feitos}</b> ${feitos === 1 ? 'treino concluído' : 'treinos concluídos'} neste mês</p>${graficoAno({ registros: dados.registros })}`;
 }
 function telaAvaliacoes() {
-  if (!dados.avaliacoes.length) return h`<div class="vazio"><h2>Nenhuma avaliação ainda</h2><p>Marque a sua avaliação física com o personal para acompanhar a evolução por aqui.</p><a class="botao cor" href="#agenda">Ver horários livres</a></div>`;
+  if (!dados.avaliacoes.length) return h`<div class="vazio"><h2>Nenhuma avaliação ainda</h2><p>Marque a sua avaliação física com o personal para acompanhar a evolução por aqui.</p><a class="botao cor" href="#agenda">Ver horários livres</a></div>${graficoEvolucao({ ...dados, pessoa: eu.usuario })}`;
   const obs = dados.avaliacoes[0].obs;
-  return h`<h1>Avaliação física</h1><section class="cartao">${evolucao(dados.avaliacoes, eu.usuario)}</section>${obs && h`<p class="recado">${obs}</p>`}${zap()}`;
+  return h`<h1>Avaliação física</h1>${graficoEvolucao({ ...dados, pessoa: eu.usuario })}<section class="cartao"><h2>Todas as medidas</h2>${evolucao(dados.avaliacoes, eu.usuario)}</section>${obs && h`<p class="recado">${obs}</p>`}${zap()}`;
 }
 
 const TIPOS = { avaliacao: 'Avaliação física', personal: 'Personal' };
@@ -1117,18 +1272,18 @@ function mudar(e) {
 }
 function descansar(botao) {
   clearInterval(relogio?.id);
-  if (relogio) relogio.botao.textContent = relogio.texto;
+  if (relogio) relogio.alvo.textContent = relogio.texto;
   if (relogio?.botao === botao) { relogio = null; return; }
-  const m = /^(\d+)\s*(m|min|')/i.exec(botao.dataset.v), fim = Date.now() + parseInt(botao.dataset.v) * (m ? 60 : 1) * 1000, texto = botao.textContent;
+  const m = /^(\d+)\s*(m|min|')/i.exec(botao.dataset.v), fim = Date.now() + parseInt(botao.dataset.v) * (m ? 60 : 1) * 1000, alvo = botao.querySelector('span'), texto = alvo.textContent;
   const tique = () => {
     const s = Math.ceil((fim - Date.now()) / 1000);
-    if (s > 0) { botao.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; return; }
+    if (s > 0) { alvo.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; return; }
     clearInterval(relogio.id); relogio = null;
-    botao.textContent = texto;
+    alvo.textContent = texto;
     navigator.vibrate?.([200, 100, 200]);
     toast('Acabou o descanso. Próxima série!');
   };
-  relogio = { botao, texto, id: setInterval(tique, 250) };
+  relogio = { botao, alvo, texto, id: setInterval(tique, 250) };
   tique();
 }
 const acoes = {
@@ -1150,6 +1305,7 @@ const acoes = {
   },
   andar: v => { dia = somar(dia, Number(v)); escolhido = null; desenhar(); },
   dia: v => { dia = v; escolhido = null; if (aba() === 'hoje') desenhar(); else location.hash = 'hoje'; },
+  irMes: v => { mes = v; desenhar(); app.querySelector('.mes').scrollIntoView({ block: 'center' }); },
   mes: v => { mes = mudarMes(mes, Number(v)); desenhar(); },
   treino: v => { escolhido = v; desenhar(); },
   concluir: async v => {
@@ -1182,6 +1338,7 @@ const Painel = (() => {
 
 
 
+
 /* Rotas (#...):  alunos | aluno/ID | aluno/ID/dados | aluno/ID/avaliacao[/AID] | ficha/ID | ficha/nova/ALUNO | modelos | ficha/modelo | agenda | pedidos | site */
 let app, eu, resumo, tela = {}, sujo = false, rotaAtual, mes, versao = 0;
 const EXERCICIOS = ['Supino reto com barra', 'Supino reto com halteres', 'Supino inclinado com barra', 'Supino inclinado com halteres', 'Crucifixo', 'Crossover', 'Voador (peck deck)', 'Flexão de braço',
@@ -1194,8 +1351,7 @@ const EXERCICIOS = ['Supino reto com barra', 'Supino reto com halteres', 'Supino
 async function iniciar(el, sessao) {
   app = el; eu = sessao;
   document.body.classList.add('painel');
-  app.innerHTML = h`<header class="barra"><a href="/">${eu.site.logo ? h`<img src="${eu.site.logo}" alt="Ver o site">` : eu.site.nome}</a><span>${eu.usuario.nome}</span>
-    <button data-a="senha">Trocar senha</button><button data-a="sair">Sair</button></header><nav class="abas" aria-label="Seções"></nav><main class="tela"></main>
+  app.innerHTML = h`${barra(eu, 'Ver o site')}<nav class="abas" aria-label="Seções"></nav><main class="tela"></main>
     <datalist id="lista-ex">${EXERCICIOS.map(e => h`<option value="${e}">`)}</datalist>`;
   app.addEventListener('click', e => {
     const b = e.target.closest('[data-a]');
@@ -1280,7 +1436,7 @@ async function telaAluno(id) {
           <div class="acoes"><a class="mini" href="#ficha/${f.id}">Editar</a><button class="mini" data-a="apagarFicha" data-v="${f.id}">Apagar</button></div></div></li>`)}</ul>` : h`<p>Este aluno ainda não tem ficha.</p>`}</section>
       <section class="cartao"><div class="titulo"><h2>Avaliações físicas</h2><a class="botao cor" href="#aluno/${a.id}/avaliacao">Nova avaliação</a></div>
         ${d.avaliacoes.length ? evolucao(d.avaliacoes, a, c => h`<br><a href="#aluno/${a.id}/avaliacao/${c.id}">Editar</a>`) : h`<p>Nenhuma avaliação registrada.</p>`}</section>
-    </div><div id="cal">${calendario({ mes, fichas: d.fichas, registros: d.registros })}</div></div>`;
+    </div><div><div id="cal">${calendario({ mes, fichas: d.fichas, registros: d.registros })}</div>${graficoAno({ registros: d.registros, titulo: 'Ano de treinos' })}${graficoEvolucao({ ...d, pessoa: a, titulo: 'Evolução' })}</div></div>`;
 }
 function telaCadastro(id) {
   const montar = a => h`<p><a href="${a.id ? `#aluno/${a.id}` : '#alunos'}">Voltar</a></p><h1>${a.id ? 'Editar cadastro' : 'Cadastrar aluno'}</h1>
@@ -1525,7 +1681,8 @@ const acoes = {
   recarregar: () => navegar(),
   senha: trocarSenha,
   sair: async () => { sujo = false; await api('POST', 'sair').catch(() => {}); mostrarSite(); },
-  mes: v => { mes = mudarMes(mes, Number(v)); document.getElementById('cal').innerHTML = calendario({ mes, fichas: tela.fichas, registros: tela.registros }); },
+  mes: v => acoes.irMes(mudarMes(mes, Number(v))),
+  irMes: v => { mes = v; const c = document.getElementById('cal'); c.innerHTML = calendario({ mes, fichas: tela.fichas, registros: tela.registros }); c.scrollIntoView({ block: 'nearest' }); },
   async novaSenha(id) {
     if (await confirmar('Gerar nova senha?', 'A senha atual do aluno deixa de funcionar.', 'Gerar senha')) await mostrarAcesso(tela.aluno.nome, await api('POST', `alunos/${id}/senha`));
   },
