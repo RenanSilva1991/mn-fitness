@@ -77,6 +77,10 @@ h1, h2, h3 { text-wrap: balance; line-height: 1.1; }
 .semana-dias [aria-pressed=true], .horas [aria-pressed=true] { background: var(--cor); border-color: var(--cor); color: var(--sobre-cor); }
 .horas { display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: .4rem; }
 .horas button { min-height: 44px; border: 1px solid var(--borda); border-radius: 12px; background: var(--campo); font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* aviso de versão nova (link publicado) */
+.versao-nova { position: fixed; z-index: 40; top: calc(.8rem + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); width: min(560px, 100% - 1.4rem); display: flex; flex-wrap: wrap; align-items: center; gap: .6rem .9rem; padding: .9rem 1.1rem; border: 1.5px solid var(--luz); border-radius: 20px; background: #071311; color: #fff; box-shadow: 0 0 26px color-mix(in srgb, var(--luz) 35%, transparent), 0 14px 40px #000; }
+.versao-nova p { flex: 1 1 12rem; font-size: .95rem; } .versao-nova p b { display: block; font-size: 1.05rem; } .versao-nova .depois { min-height: 44px; padding: 0 .4rem; border: 0; background: none; text-decoration: underline; text-underline-offset: .25em; }
 </style>
 <style id="css-site">.faixa { width: min(1160px, 100% - 2.5rem); margin-inline: auto; }
 h1, h2 { font-weight: 850; font-stretch: 118%; letter-spacing: -.02em; }
@@ -2019,6 +2023,37 @@ document.addEventListener('click', e => {
 });
 mostrarSite();
 
+</script>
+<script type="module">
+const VERSAO = '9c97fac2ac35', ARQUIVO = '../versao.json';
+// Avisa quem está com a página aberta que há uma versão nova publicada. ARQUIVO e VERSAO vêm de montar.mjs.
+let pronto = false, ultima = 0, adiada;
+async function conferir() {
+  if (document.hidden || pronto || Date.now() - ultima < 60000) return;
+  ultima = Date.now();
+  try {
+    const { versao } = await (await fetch(ARQUIVO + '?' + Date.now(), { cache: 'no-store' })).json();
+    if (versao && versao !== VERSAO && versao !== adiada) avisar(versao);
+  } catch { /* sem internet: tenta de novo depois */ }
+}
+function avisar(versao) {
+  pronto = true;
+  const d = document.createElement('div');
+  d.className = 'versao-nova'; d.setAttribute('role', 'status');
+  d.innerHTML = '<p><b>Tem versão nova</b>Atualize para ver as novidades.</p><button class="botao cor">Atualizar agora</button><button class="depois">Depois</button>';
+  document.body.append(d);
+  const [agora, depois] = d.querySelectorAll('button');
+  depois.onclick = () => { adiada = versao; pronto = false; d.remove(); };
+  agora.onclick = async () => {
+    agora.disabled = true; agora.textContent = 'Atualizando…';
+    await fetch(location.pathname, { cache: 'reload' }).catch(() => {}); // troca a cópia guardada no aparelho
+    location.reload();
+  };
+}
+document.addEventListener('visibilitychange', conferir);
+addEventListener('pageshow', conferir);
+setInterval(conferir, 5 * 60000);
+conferir();
 </script>
 </body>
 </html>
