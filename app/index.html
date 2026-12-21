@@ -399,7 +399,7 @@ body::before { content: ''; position: fixed; inset: 0; z-index: -1; background: 
 .abas { inset: auto 0 calc(.7rem + env(safe-area-inset-bottom)); width: min(860px, 100% - 1.2rem); margin-inline: auto; padding: 0; overflow: hidden; border: 1px solid #40524f; border-radius: 26px; background: linear-gradient(#16211f, #0a1110); box-shadow: 0 8px 30px #000; } .abas a, .painel .abas a { border: 0; margin: 0; max-width: none; color: #dfe8e6; padding-block: .7rem .65rem; }
 .abas a[aria-current] { color: #fff; background: radial-gradient(90% 90% at 50% 110%, color-mix(in srgb, var(--cor) 75%, transparent), color-mix(in srgb, var(--cor) 16%, transparent)); box-shadow: inset 0 1.5px 0 var(--luz), inset 0 -2px 0 var(--luz); }
 #toast { bottom: 7rem; }
-@media (min-width: 701px) { .painel .abas { position: static; margin-top: 1.2rem; width: min(1100px, 100% - 2rem); border-radius: 18px; justify-content: stretch; } .painel .abas a { flex: 1; } .painel .tela { margin-top: 1.4rem; } }
+@media (min-width: 701px) { .painel .abas { position: static; margin-top: 1.2rem; width: min(1100px, 100% - 2rem); border-radius: 18px; justify-content: stretch; padding: 0; overflow-x: auto; } .painel .abas a { flex: 1 0 auto; } .painel .tela { margin-top: 1.4rem; } }
 @media (max-width: 700px) { .painel .abas { padding: 0; border: 1px solid #40524f; } .painel .tela { margin-bottom: 8rem; } .salvar { bottom: calc(5.6rem + env(safe-area-inset-bottom)); border-radius: 18px; } }
 @media (max-width: 560px) { .barra button span { display: none; } .barra button { padding: 0; width: 44px; justify-content: center; } .marca-h i { width: 50px; height: 43px; background-size: 63.5px auto; background-position: -6px -1.3px; } .marca-h b { font-size: .7rem; } .marca-h { gap: .45rem; } .exercicios li { gap: .7rem; } .treino-dia { padding: .8rem; } .treino-dia header { margin: -.8rem -.8rem 0; padding: 1rem; } .treino-nome .ic { width: 40px; height: 40px; } .treino-nome { gap: .8rem; } }
 
@@ -2025,7 +2025,7 @@ mostrarSite();
 
 </script>
 <script type="module">
-const VERSAO = '9c97fac2ac35', ARQUIVO = '../versao.json';
+const VERSAO = 'b8d8d1b9a383', ARQUIVO = '../versao.json';
 // Avisa quem está com a página aberta que há uma versão nova publicada. ARQUIVO e VERSAO vêm de montar.mjs.
 let pronto = false, ultima = 0, adiada;
 async function conferir() {
