@@ -54,6 +54,17 @@ h1, h2, h3 { text-wrap: balance; line-height: 1.1; }
 .anilha.p1 { --f: var(--p1); color: var(--tinta); } .anilha.p2 { --f: var(--p2); } .anilha.p3 { --f: var(--p3); }
 .anilha.p4 { --f: var(--p4); color: var(--tinta); } .anilha.p5 { --f: var(--p5); }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, ::before, ::after { transition: none !important; animation: none !important; } }
+
+/* Agenda: faixa de 7 dias, igual no site e no painel */
+.semana-topo { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+.seta { width: 44px; height: 44px; border: 1px solid #aab1b6; border-radius: 6px; background: #fff; font-size: 1.4rem; line-height: 1; } .seta:disabled { opacity: .35; cursor: default; }
+.semana-dias { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .3rem; margin-top: .6rem; }
+.semana-dias button { display: grid; justify-items: center; align-content: center; min-height: 58px; padding: .2rem 0; border: 1px solid #89929a; border-radius: 6px; background: #fff; font-weight: 800; font-size: 1.1rem; line-height: 1.2; }
+.semana-dias small { font-size: .8rem; font-weight: 500; }
+.semana-dias button:disabled { border-color: transparent; background: var(--piso); color: #6b737a; font-weight: 500; cursor: default; }
+.semana-dias [aria-pressed=true], .horas [aria-pressed=true] { background: var(--cor); border-color: var(--cor); color: var(--sobre-cor); }
+.horas { display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: .4rem; }
+.horas button { min-height: 44px; border: 1px solid #89929a; border-radius: 6px; background: #fff; font-weight: 700; font-variant-numeric: tabular-nums; }
 </style>
 <style id="css-site">.faixa { width: min(1160px, 100% - 2.5rem); margin-inline: auto; }
 h1, h2 { font-weight: 850; font-stretch: 118%; letter-spacing: -.02em; }
@@ -131,6 +142,8 @@ footer { background: #fff; border-top: 6px solid var(--cor); padding-block: 3rem
   .fala { margin: -2.5rem 0 3rem; }
   .fala::before { left: 2.5rem; top: -24px; border: 15px solid transparent; border-bottom-color: #fff; border-top-width: 0; border-bottom-width: 25px; }
 }
+#horarios { display: grid; gap: .9rem; } #horarios .semana-dias { margin-top: 0; }
+.turno h3 { font-size: .92rem; font-weight: 600; margin-bottom: .35rem; }
 </style>
 <style id="css-app" media="not all">h1, h2 { font-weight: 850; font-stretch: 112%; letter-spacing: -.015em; }
 h1 { font-size: 1.7rem; } h2 { font-size: 1.25rem; } h3 { font-size: 1.05rem; }
@@ -248,6 +261,18 @@ button.dia:hover { background: var(--piso); } .dia.hoje { border-color: var(--ti
 @media (max-width: 480px) { .barra { gap: .7rem; } .barra button { font-size: .85rem; } .dupla { grid-template-columns: minmax(0, 1fr); } }
 .tres .campo { align-content: end; }
 @media (max-width: 560px) { .linha-ex .extra { grid-template-columns: minmax(0, 1fr); } }
+
+/* agenda */
+.dia-agenda > li { display: grid; grid-template-columns: 6.6rem minmax(0, 1fr) auto; gap: .4rem .9rem; align-items: center; padding-block: .8rem; border-top: 1px solid var(--linha); }
+.dia-agenda .quando-h { font-weight: 800; font-variant-numeric: tabular-nums; } .dia-agenda small { display: block; color: var(--cinza); }
+.dia-agenda .acoes { justify-content: flex-end; gap: .4rem; } .dia-agenda .livre { color: var(--cinza); }
+.semana-dias i { font-style: normal; font-weight: 600; font-size: .75rem; } #horario h2 { margin-bottom: .4rem; }
+.expediente { display: grid; gap: .3rem 1rem; grid-template-columns: 5rem minmax(0, 1fr); align-items: center; padding-block: .6rem; border-top: 1px solid var(--linha); }
+.faixa-h { display: flex; align-items: center; gap: .35rem; } .faixa-h input { flex: 1; width: 100%; min-width: 0; min-height: 44px; padding: .3rem .4rem; border: 1px solid #89929a; border-radius: 6px; background: #fff; }
+.folgas { display: flex; flex-wrap: wrap; gap: .4rem; }
+.expediente > b { grid-row: 1 / 3; }
+#dia-agenda > .titulo { margin-block: 1.2rem .8rem; }
+@media (max-width: 560px) { .dia-agenda > li { grid-template-columns: 6.6rem minmax(0, 1fr); } .dia-agenda .acoes { grid-column: 1 / -1; justify-content: flex-start; } }
 </style>
 </head>
 <body>
@@ -314,7 +339,7 @@ function paginaInicial(s) {
 <header class="topo">
   <div class="faixa">
     <a class="marca" href="/">${marca}</a>
-    <nav aria-label="Principal"><a href="#treino">Treino</a><a href="#personal">Personal</a><a href="#agendar">Avaliação</a></nav>
+    <nav aria-label="Principal"><a href="#treino">Treino</a><a href="#personal">Personal</a><a href="#agendar">Agenda</a></nav>
     <a class="botao cor" href="/entrar">Área do aluno</a>
   </div>
 </header>
@@ -348,7 +373,7 @@ function paginaInicial(s) {
       <h2>${s.personal_nome ? `Oi, eu sou ${esc(s.personal_nome)}` : 'Oi, eu sou o personal da casa'}</h2>
       <p>${linhas(s.bio)}</p>
       ${s.cref ? `<p class="cref">CREF ${esc(s.cref.replace(/^cref\s*/i, ''))}</p>` : ''}
-      ${zapPersonal ? `<a class="botao cor" href="${esc(zapPersonal)}" target="_blank" rel="noopener">Marcar pelo WhatsApp</a>` : '<a class="botao cor" href="#agendar" data-tipo="personal">Marcar um horário com o personal</a>'}
+      <div class="acoes"><a class="botao cor" href="#agendar" data-tipo="personal">Ver horários livres</a>${zapPersonal ? `<a class="botao contorno" href="${esc(zapPersonal)}" target="_blank" rel="noopener">Falar no WhatsApp</a>` : ''}</div>
     </div>
   </div>
 </section>
@@ -356,8 +381,9 @@ function paginaInicial(s) {
 <section class="agendar" id="agendar">
   <div class="faixa agendar-grade">
     <div>
-      <h2>Comece pela avaliação física</h2>
-      <p>É com ela que o personal monta a sua ficha e acompanha o resultado. O que entra na avaliação:</p>
+      <h2>Escolha o seu horário</h2>
+      <p>Veja quando ${quem} está livre e reserve a avaliação física ou o treino com personal.</p>
+      <p>Está começando? Marque primeiro a avaliação. É com ela que o personal monta a sua ficha e acompanha o resultado. O que entra na avaliação:</p>
       <ul class="medidas"><li>Peso, altura e IMC</li><li>Medidas de braço, tórax, cintura, quadril e pernas</li><li>Dobras cutâneas e percentual de gordura</li><li>Comparação com as avaliações anteriores</li></ul>
       <p>Depois, tudo fica guardado na sua área de aluno.</p>
     </div>
@@ -366,16 +392,17 @@ function paginaInicial(s) {
         <label><input type="radio" name="tipo" value="avaliacao" checked><span>Avaliação física</span></label>
         <label><input type="radio" name="tipo" value="personal"><span>Personal</span></label>
       </fieldset>
-      <label class="campo">Nome<input name="nome" autocomplete="name" required maxlength="100"></label>
-      <label class="campo">WhatsApp com DDD<input name="telefone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="30"></label>
-      <div class="dupla">
+      <div id="horarios" role="group" aria-label="Dia e horário" hidden></div>
+      <div class="dupla" id="preferencia">
         <label class="campo">Melhor dia<input name="dia" type="date"></label>
         <label class="campo">Período<select name="periodo"><option value="">Tanto faz</option><option value="manha">Manhã</option><option value="tarde">Tarde</option><option value="noite">Noite</option></select></label>
       </div>
+      <label class="campo">Nome<input name="nome" autocomplete="name" required maxlength="100"></label>
+      <label class="campo">WhatsApp com DDD<input name="telefone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="30"></label>
       <label class="campo">Recado (opcional)<textarea name="mensagem" rows="3" maxlength="500"></textarea></label>
       <p class="aviso" role="status" hidden></p>
       <button class="botao cor">Pedir horário</button>
-      <p class="nota">Usamos seus dados só para combinar o horário com você.</p>
+      <p class="nota">Demonstração: os horários são de exemplo e nada é enviado.</p>
     </form>
   </div>
 </section>
@@ -434,8 +461,14 @@ function dadosDemo() {
   const avaliacoes = [[90, 82.4, 92, 34, 98], [45, 80.9, 89.5, 35, 99.5], [5, 79.8, 87, 36, 101]].map(([d, peso, cintura, braco, torax], i) => ({ id: i + 1, aluno_id: 2, data: iso(d), obs: '',
     valores: { peso, altura: 176, cintura, torax, braco_d: braco, braco_e: braco - 0.5, coxa_d: 55 + i, d_peitoral: 14 - i, d_axilar: 16 - i,
       d_triceps: 13 - i, d_subescapular: 18 - i, d_abdominal: 26 - 2 * i, d_suprailiaca: 20 - 2 * i, d_coxa: 17 - i } }));
-  const pedidos = [{ id: 1, tipo: 'avaliacao', nome: 'Visitante Exemplo', telefone: '(00) 00000-0000', dia: iso(-2), periodo: 'manha', mensagem: 'Quero começar em janeiro.', atendido: 0 }];
-  return { alunos, fichas, registros, avaliacoes, pedidos };
+  const uteis = Array.from({ length: 10 }, (_, i) => iso(-1 - i)).filter(d => ![0, 6].includes(new Date(d + 'T12:00').getDay()));
+  const pedidos = [
+    ['avaliacao', 'Visitante Exemplo', uteis[1], '09:00', 'Quero começar em janeiro.', 0], ['personal', 'Aluna Exemplo', uteis[0], '07:00', '', 1],
+    ['personal', 'Aluno Exemplo', uteis[1], '18:00', '', 1], ['personal', 'Aluno Exemplo', uteis[3], '18:00', '', 1],
+  ].map(([tipo, nome, dia, hora, mensagem, atendido], i) => ({ id: i + 1, tipo, nome, telefone: '(00) 00000-0000', dia, hora, duracao: 60, periodo: '', mensagem, atendido }));
+  const util = [['06:00', '11:00'], ['15:00', '20:00']];
+  const agenda = { semana: [[], util, util, util, util, util, [['08:00', '12:00']]], duracao: { avaliacao: 60, personal: 60 }, antecedencia: 12, folgas: [] };
+  return { alunos, fichas, registros, avaliacoes, pedidos, agenda };
 }
 
 return dadosDemo;
@@ -567,6 +600,77 @@ async function trocarSenha() {
   try { await api('POST', 'senha', { atual: f.atual.value, nova: f.nova.value }); toast('Senha trocada.'); } catch (e) { toast(e.message, true); }
 }
 
+
+const Agenda = (() => {
+// Regras da agenda, usadas pelo servidor, pelo painel e pela demonstração.
+const JANELA = 30; // dias à frente que aparecem no site
+const AGENDA_PADRAO = { semana: [[], [], [], [], [], [], []], duracao: { avaliacao: 60, personal: 60 }, antecedencia: 12, folgas: [] };
+const HORA = /^([01]\d|2[0-3]):[0-5]\d$/;
+const min = h => h.slice(0, 2) * 60 + Number(h.slice(3));
+const deMin = m => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+const dataUtc = dia => new Date(dia + 'T00:00:00Z');
+const mais = (dia, n) => new Date(dataUtc(dia).getTime() + n * 864e5).toISOString().slice(0, 10);
+const erro = msg => { throw Object.assign(new Error(msg), { status: 400 }); };
+
+const horaValida = h => HORA.test(h ?? '');
+const fim = p => deMin(min(p.hora) + p.duracao);
+// Horário de Brasília, mesmo que o servidor esteja em outro fuso.
+function agora() {
+  const s = new Date().toLocaleString('sv-SE', { timeZone: 'America/Sao_Paulo' });
+  return { dia: s.slice(0, 10), min: min(s.slice(11, 16)) };
+}
+const ocupado = (marcados, dia, hora, duracao) => marcados.some(p => p.dia === dia && min(hora) < min(p.hora) + p.duracao && min(p.hora) < min(hora) + duracao);
+
+function livres(ag, marcados, tipo, dia, antecedencia = ag.antecedencia, ref = agora()) {
+  const dias = (dataUtc(dia) - dataUtc(ref.dia)) / 864e5, dur = ag.duracao[tipo], saida = [];
+  if (dias < 0 || dias > JANELA || ag.folgas.includes(dia)) return saida;
+  for (const [de, ate] of ag.semana[dataUtc(dia).getUTCDay()])
+    for (let m = min(de); m + dur <= min(ate); m += dur)
+      if (dias * 1440 + m >= ref.min + antecedencia * 60 && !ocupado(marcados, dia, deMin(m), dur)) saida.push(deMin(m));
+  return saida;
+}
+// O que o site mostra: só horários livres, nunca quem marcou.
+const publica = (ag, marcados) => ({ dias: Array.from({ length: JANELA + 1 }, (_, i) => {
+  const dia = mais(agora().dia, i);
+  return { dia, avaliacao: livres(ag, marcados, 'avaliacao', dia), personal: livres(ag, marcados, 'personal', dia) };
+}) });
+
+function limparAgenda(b) {
+  const semana = Array.from({ length: 7 }, (_, d) => {
+    const faixas = (Array.isArray(b.semana?.[d]) ? b.semana[d] : []).slice(0, 4).filter(f => f?.[0] || f?.[1]).map(([de, ate]) => {
+      if (!horaValida(de) || !horaValida(ate)) erro('Preencha o começo e o fim de cada horário.');
+      if (de >= ate) erro(`O horário das ${de} às ${ate} termina antes de começar.`);
+      return [de, ate];
+    }).sort((x, y) => x[0] < y[0] ? -1 : 1);
+    if (faixas.some((f, i) => i && f[0] < faixas[i - 1][1])) erro('Há dois períodos que se misturam no mesmo dia.');
+    return faixas;
+  });
+  const numero = (v, menor, maior, msg) => { const n = Number(v); return Number.isInteger(n) && n >= menor && n <= maior ? n : erro(msg); };
+  const dur = t => numero(b.duracao?.[t], 15, 240, 'A duração precisa ficar entre 15 e 240 minutos.');
+  const folgas = [...new Set(Array.isArray(b.folgas) ? b.folgas : [])].filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d) && !isNaN(dataUtc(d)) && d >= agora().dia).sort().slice(0, 100);
+  return { semana, duracao: { avaliacao: dur('avaliacao'), personal: dur('personal') }, antecedencia: numero(b.antecedencia, 0, 168, 'A antecedência precisa ficar entre 0 e 168 horas.'), folgas };
+}
+// Confere um pedido vindo do site. Devolve { hora, duracao } ou, se não há agenda aberta, só a preferência.
+function conferirPedido(ag, marcados, b, tipo) {
+  const dias = publica(ag, marcados).dias;
+  if (!b.hora) return dias.some(d => d[tipo].length) ? erro('Escolha um dia e um horário.') : { hora: null, duracao: null };
+  if (!dias.find(d => d.dia === b.dia)?.[tipo].includes(b.hora)) throw Object.assign(new Error('Esse horário acabou de ser ocupado. Escolha outro.'), { status: 409 });
+  const fone = String(b.telefone).replace(/\D/g, '');
+  if (marcados.filter(p => p.telefone.replace(/\D/g, '') === fone).length >= 3) erro('Você já tem 3 horários reservados. Para marcar mais, fale com o personal.');
+  return { hora: b.hora, duracao: ag.duracao[tipo] };
+}
+// Horário que o próprio personal marca ou bloqueia: pode ser fora do expediente, mas não em cima de outro.
+function conferirManual(marcados, b) {
+  const duracao = Number(b.duracao), bloqueio = b.tipo === 'bloqueio';
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(b.dia ?? '') || isNaN(dataUtc(b.dia)) || b.dia < agora().dia || !horaValida(b.hora)) erro('Confira o dia e a hora.');
+  if (!Number.isInteger(duracao) || duracao < 15 || duracao > 720 || min(b.hora) + duracao > 1440) erro('Confira a duração.');
+  if (!bloqueio && !String(b.nome ?? '').trim()) erro('Informe o nome da pessoa.');
+  if (ocupado(marcados, b.dia, b.hora, duracao)) erro('Já existe algo marcado nesse horário.');
+  return { tipo: bloqueio ? 'bloqueio' : b.tipo === 'personal' ? 'personal' : 'avaliacao', dia: b.dia, hora: b.hora, duracao, nome: bloqueio ? 'Bloqueado' : String(b.nome).trim().slice(0, 100), telefone: bloqueio ? '' : String(b.telefone ?? '').trim().slice(0, 30) };
+}
+
+return { AGENDA_PADRAO, JANELA, horaValida, fim, agora, ocupado, livres, publica, limparAgenda, conferirPedido, conferirManual };
+})();
 
 const Aluno = (() => {
 
@@ -740,7 +844,8 @@ return { iniciar };
 const Painel = (() => {
 
 
-/* Rotas (#...):  alunos | aluno/ID | aluno/ID/dados | aluno/ID/avaliacao[/AID] | ficha/ID | ficha/nova/ALUNO | modelos | ficha/modelo | pedidos | site */
+
+/* Rotas (#...):  alunos | aluno/ID | aluno/ID/dados | aluno/ID/avaliacao[/AID] | ficha/ID | ficha/nova/ALUNO | modelos | ficha/modelo | agenda | pedidos | site */
 let app, eu, resumo, tela = {}, sujo = false, rotaAtual, mes, versao = 0;
 const EXERCICIOS = ['Supino reto com barra', 'Supino reto com halteres', 'Supino inclinado com barra', 'Supino inclinado com halteres', 'Crucifixo', 'Crossover', 'Voador (peck deck)', 'Flexão de braço',
   'Puxada frontal', 'Puxada com triângulo', 'Barra fixa', 'Remada baixa', 'Remada curvada', 'Remada unilateral', 'Remada cavalinho', 'Pulldown', 'Levantamento terra',
@@ -793,7 +898,7 @@ async function navegar(manterRolagem) {
   const v = ++versao, p = location.hash.slice(1).split('/');
   try {
     resumo = await api('GET', 'painel');
-    const montar = { aluno: () => p[2] === 'dados' ? telaCadastro(p[1]) : p[2] === 'avaliacao' ? telaAvaliacao(p[1], p[3]) : telaAluno(p[1]), ficha: () => telaFicha(p[1], p[2]), modelos: telaModelos, pedidos: telaPedidos, site: telaSite, novo: () => telaCadastro() }[p[0]] ?? telaAlunos;
+    const montar = { aluno: () => p[2] === 'dados' ? telaCadastro(p[1]) : p[2] === 'avaliacao' ? telaAvaliacao(p[1], p[3]) : telaAluno(p[1]), ficha: () => telaFicha(p[1], p[2]), modelos: telaModelos, agenda: telaAgenda, pedidos: telaPedidos, site: telaSite, novo: () => telaCadastro() }[p[0]] ?? telaAlunos;
     const conteudo = await montar();
     if (v !== versao) return;
     main().innerHTML = conteudo;
@@ -802,8 +907,8 @@ async function navegar(manterRolagem) {
     main().innerHTML = h`<div class="vazio"><p>${e.message}</p><button class="botao cor" data-a="recarregar">Tentar de novo</button></div>`;
   }
   const abertos = resumo?.pedidos.filter(x => !x.atendido).length ?? 0;
-  const atual = ['modelos', 'pedidos', 'site'].includes(p[0]) ? p[0] : 'alunos';
-  app.querySelector('.abas').innerHTML = h`${[['alunos', 'Alunos'], ['modelos', 'Modelos de ficha'], ['pedidos', 'Pedidos'], ['site', 'Site']].map(([id, n]) =>
+  const atual = ['agenda', 'modelos', 'pedidos', 'site'].includes(p[0]) ? p[0] : 'alunos';
+  app.querySelector('.abas').innerHTML = h`${[['alunos', 'Alunos'], ['agenda', 'Agenda'], ['pedidos', 'Pedidos'], ['modelos', 'Modelos de ficha'], ['site', 'Site']].map(([id, n]) =>
     h`<a href="#${id}" ${atual === id ? h`aria-current="page"` : ''}>${n}${id === 'pedidos' && abertos > 0 && h`<span class="conta-pedidos">${abertos}</span>`}</a>`)}`;
   if (manterRolagem !== true) scrollTo(0, 0);
 }
@@ -956,14 +1061,66 @@ async function telaModelos() {
       <a class="mini" href="#ficha/${f.id}">Editar</a><button class="mini" data-a="apagarFicha" data-v="${f.id}">Apagar</button></li>`)}</ul>` : h`<div class="vazio"><h2>Nenhum modelo ainda</h2><p>Comece pelas fichas de papel que você mais repete.</p></div>`}`;
 }
 
+/* ---------- agenda ---------- */
+const TIPO = { avaliacao: 'Avaliação física', personal: 'Personal', bloqueio: 'Bloqueado' };
+let agPagina = 0, agDia;
+const zap = (t, msg) => { const n = t.replace(/\D/g, ''); return `https://wa.me/${n.length <= 11 ? '55' + n : n}${msg ? '?text=' + encodeURIComponent(msg) : ''}`; };
+const quandoFoi = p => `${fmt(p.dia, { weekday: 'long', day: '2-digit', month: '2-digit' })} às ${p.hora}`;
+const zapReserva = p => zap(p.telefone, `Oi, ${p.nome.split(' ')[0]}! Aqui é da ${eu.site.nome}. Confirmando: ${TIPO[p.tipo].toLowerCase()} ${quandoFoi(p)}.`);
+
+async function telaAgenda() {
+  tela = { tipo: 'agenda', ...await api('GET', 'horarios') };
+  tela.folgas = [...tela.agenda.folgas];
+  agDia ??= hoje();
+  if (agDia < hoje()) { agDia = hoje(); agPagina = 0; }
+  const { semana, duracao, antecedencia } = tela.agenda, vazia = semana.every(d => !d.length);
+  const faixaH = (d, i) => h`<div class="faixa-h"><input type="time" name="h${d}.${i}.0" value="${semana[d][i]?.[0]}" aria-label="${DIAS[d]}, período ${i + 1}, começa"> às <input type="time" name="h${d}.${i}.1" value="${semana[d][i]?.[1]}" aria-label="${DIAS[d]}, período ${i + 1}, termina"></div>`;
+  return h`<h1>Agenda</h1>${vazia && h`<p class="recado">Preencha os seus horários de atendimento. Enquanto estiverem vazios, o site só pergunta o melhor dia e período.</p>`}
+    <div class="colunas"><section class="cartao" id="dia-agenda">${diaAgenda()}</section>
+    <form id="horario" class="cartao formulario" novalidate><div><h2>Seus horários de atendimento</h2><p class="nota">Deixe em branco quando não atender. O segundo período serve para quem para no meio do dia.</p></div>
+      <div>${[1, 2, 3, 4, 5, 6, 0].map(d => h`<div class="expediente"><b>${DIAS[d]}</b>${faixaH(d, 0)}${faixaH(d, 1)}</div>`)}</div>
+      <div><button type="button" class="mini" data-a="copiarSegunda">Repetir a segunda até sexta</button></div>
+      <div class="tres"><label class="campo">Avaliação dura (min)<input name="avaliacao" type="number" min="15" max="240" step="5" value="${duracao.avaliacao}"></label>
+        <label class="campo">Personal dura (min)<input name="personal" type="number" min="15" max="240" step="5" value="${duracao.personal}"></label>
+        <label class="campo">Avisar antes (horas)<input name="antecedencia" type="number" min="0" max="168" value="${antecedencia}"></label></div>
+      <p class="nota">"Avisar antes" é a antecedência mínima para alguém reservar pelo site.</p>
+      <div><h3>Dias de folga</h3><p class="nota">Feriados e férias. Esses dias somem do site.</p></div>
+      <div class="folgas" id="folgas">${listaFolgas()}</div>
+      <div class="acoes"><input type="date" id="nova-folga" class="busca" style="width:auto" min="${hoje()}" aria-label="Dia de folga"><button type="button" class="mini" data-a="maisFolga">Adicionar folga</button></div>
+      <button class="botao cor">Salvar horários</button></form></div>`;
+}
+const listaFolgas = () => tela.folgas.length ? h`${tela.folgas.map(d => h`<button type="button" class="mini" data-a="menosFolga" data-v="${d}" aria-label="Remover folga de ${fmt(d)}">${fmt(d, { day: '2-digit', month: '2-digit' })} ×</button>`)}` : h`<span class="nota">Nenhuma folga marcada.</span>`;
+function diaAgenda() {
+  const { agenda, marcados } = tela, semana = Array.from({ length: 7 }, (_, i) => somar(hoje(), agPagina * 7 + i)), op = { day: 'numeric', month: 'short' };
+  const itens = [...marcados.filter(p => p.dia === agDia), ...Agenda.livres(agenda, marcados, 'personal', agDia, 0).map(hora => ({ hora, livre: true, duracao: agenda.duracao.personal }))].sort((a, b) => a.hora < b.hora ? -1 : 1);
+  return h`<div class="semana-topo"><button class="seta" data-a="agSemana" data-v="-1" aria-label="Dias anteriores" ${agPagina ? '' : 'disabled'}>‹</button><b>${fmt(semana[0], op)} a ${fmt(semana[6], op)}</b><button class="seta" data-a="agSemana" data-v="1" aria-label="Próximos dias" ${agPagina < 4 ? '' : 'disabled'}>›</button></div>
+    <div class="semana-dias">${semana.map(d => { const n = marcados.filter(p => p.dia === d && p.tipo !== 'bloqueio').length;
+      return h`<button data-a="agDia" data-v="${d}" aria-pressed="${d === agDia}" aria-label="${fmt(d, { weekday: 'long', day: 'numeric', month: 'long' })}, ${n} marcados"><small>${DIAS[deIso(d).getDay()].slice(0, 3)}</small>${Number(d.slice(8))}<i>${'•'.repeat(Math.min(n, 5)) || h`&nbsp;`}</i></button>`; })}</div>
+    <div class="titulo"><h3>${fmt(agDia, { weekday: 'long', day: 'numeric', month: 'long' })}${agenda.folgas.includes(agDia) && ' (folga)'}</h3><button class="mini" data-a="marcar">Marcar outro horário</button></div>
+    ${itens.length ? h`<ul class="dia-agenda">${itens.map(p => p.livre ? h`<li><span class="quando-h">${p.hora} - ${Agenda.fim(p)}</span><span class="livre">Livre</span><div class="acoes"><button class="mini" data-a="marcar" data-v="${p.hora}">Marcar</button><button class="mini" data-a="bloquear" data-v="${p.hora}">Bloquear</button></div></li>`
+      : h`<li><span class="quando-h">${p.hora} - ${Agenda.fim(p)}</span><div><b>${p.nome}</b>${p.tipo !== 'bloqueio' && h`<small>${TIPO[p.tipo]}, ${p.atendido ? h`<span class="certo">confirmado</span>` : h`<span class="alerta">falta confirmar</span>`}</small>`}${p.mensagem && h`<small>${p.mensagem}</small>`}</div>
+        <div class="acoes">${p.telefone && h`<a class="mini" href="${zapReserva(p)}" target="_blank" rel="noopener">WhatsApp</a>`}${!p.atendido && h`<button class="mini" data-a="atender" data-v="${p.id}.1">Confirmar</button>`}<button class="mini" data-a="${p.tipo === 'bloqueio' ? 'desbloquear' : 'desmarcar'}" data-v="${p.id}">${p.tipo === 'bloqueio' ? 'Desbloquear' : 'Desmarcar'}</button></div></li>`)}</ul>`
+      : h`<p>Nada marcado e nenhum horário livre neste dia.</p>`}`;
+}
+const redesenharDia = () => { document.getElementById('dia-agenda').innerHTML = diaAgenda(); };
+// Atualiza depois de uma ação sem apagar horários de atendimento ainda não salvos.
+async function atualizar() {
+  if (tela.tipo !== 'agenda' || !sujo || location.hash !== '#agenda') return navegar(true);
+  Object.assign(tela, await api('GET', 'horarios'));
+  redesenharDia();
+}
+const lerHorarios = form => {
+  const b = campos(form);
+  return { semana: DIAS.map((_, d) => [0, 1].map(i => [b[`h${d}.${i}.0`], b[`h${d}.${i}.1`]]).filter(f => f[0] || f[1])), duracao: { avaliacao: Number(b.avaliacao), personal: Number(b.personal) }, antecedencia: Number(b.antecedencia), folgas: tela.folgas };
+};
+
 /* ---------- pedidos ---------- */
 function telaPedidos() {
-  const zap = t => { const n = t.replace(/\D/g, ''); return `https://wa.me/${n.length <= 11 ? '55' + n : n}`; };
   return h`<h1>Pedidos do site</h1>${resumo.pedidos.length ? h`<ul class="lista">${resumo.pedidos.map(p => h`<li class="linha ${p.atendido && 'inativo'}"><div><b>${p.nome}</b>
-      ${p.tipo === 'personal' ? 'Personal' : 'Avaliação física'}${p.dia && `, prefere ${fmt(p.dia, { weekday: 'long', day: '2-digit', month: '2-digit' })}`}${p.periodo && ` (${{ manha: 'manhã', tarde: 'tarde', noite: 'noite' }[p.periodo]})`}
+      ${TIPO[p.tipo]}${p.hora ? `, ${quandoFoi(p)}` : p.dia && `, prefere ${fmt(p.dia, { weekday: 'long', day: '2-digit', month: '2-digit' })}`}${p.periodo && ` (${{ manha: 'manhã', tarde: 'tarde', noite: 'noite' }[p.periodo]})`}
       <small>${p.telefone}</small>${p.mensagem && h`<p>${p.mensagem}</p>`}</div>
-      <a class="mini" href="${zap(p.telefone)}" target="_blank" rel="noopener">Chamar no WhatsApp</a><button class="mini" data-a="atender" data-v="${p.id}.${p.atendido ? 0 : 1}">${p.atendido ? 'Reabrir' : 'Marcar como atendido'}</button>
-      <button class="mini" data-a="apagarPedido" data-v="${p.id}">Apagar</button></li>`)}</ul>` : h`<div class="vazio"><h2>Nenhum pedido por enquanto</h2><p>Quem pedir avaliação ou personal pelo site aparece aqui.</p></div>`}`;
+      <a class="mini" href="${p.hora ? zapReserva(p) : zap(p.telefone)}" target="_blank" rel="noopener">Chamar no WhatsApp</a><button class="mini" data-a="atender" data-v="${p.id}.${p.atendido ? 0 : 1}">${p.hora ? (p.atendido ? 'Desfazer confirmação' : 'Confirmar') : p.atendido ? 'Reabrir' : 'Marcar como atendido'}</button>
+      <button class="mini" data-a="${p.hora && p.dia >= hoje() ? 'desmarcar' : 'apagarPedido'}" data-v="${p.id}">${p.hora && p.dia >= hoje() ? 'Desmarcar' : 'Apagar'}</button></li>`)}</ul>` : h`<div class="vazio"><h2>Nenhum pedido por enquanto</h2><p>Quem pedir avaliação ou personal pelo site aparece aqui.</p></div>`}`;
 }
 
 /* ---------- site ---------- */
@@ -1017,6 +1174,14 @@ const envios = {
     toast('Ficha salva.');
     ir(f.aluno_id ? `#aluno/${f.aluno_id}` : '#modelos');
   },
+  async horario(form) {
+    const b = lerHorarios(form), choque = tela.marcados.filter(p => p.tipo !== 'bloqueio' && b.folgas.includes(p.dia));
+    await api('PUT', 'horarios', b);
+    sujo = false;
+    await navegar(true);
+    if (choque.length) await dialogo(h`<h2>Você tem gente marcada na folga</h2><p>Os horários foram salvos, mas estas pessoas continuam marcadas. Combine com elas e desmarque na agenda:</p><ul>${choque.map(p => h`<li>${p.nome}, ${quandoFoi(p)}</li>`)}</ul><div class="acoes"><button class="botao cor">Entendi</button></div>`);
+    else toast('Horários salvos.');
+  },
   async site(form) { await api('PUT', 'site', campos(form)); sujo = false; toast('Site atualizado.'); },
 };
 const acoes = {
@@ -1036,8 +1201,43 @@ const acoes = {
     if (!await confirmar('Apagar esta avaliação?', 'Não dá para recuperar.', 'Apagar avaliação')) return;
     await api('DELETE', `avaliacoes/${id}`); ir(location.hash.split('/avaliacao')[0]);
   },
-  async atender(v) { const [id, atendido] = v.split('.'); await api('PUT', `pedidos/${id}`, { atendido: atendido === '1' }); navegar(true); },
+  async atender(v) { const [id, atendido] = v.split('.'); await api('PUT', `pedidos/${id}`, { atendido: atendido === '1' }); await atualizar(); },
   async apagarPedido(id) { if (await confirmar('Apagar este pedido?', 'Não dá para recuperar.', 'Apagar pedido')) { await api('DELETE', `pedidos/${id}`); navegar(true); } },
+  agSemana: n => { agPagina += Number(n); agDia = somar(hoje(), agPagina * 7); redesenharDia(); },
+  agDia: d => { agDia = d; redesenharDia(); app.querySelector(`[data-v="${d}"]`).focus(); },
+  async marcar(hora) {
+    const { duracao } = tela.agenda, d = document.getElementById('dialogo');
+    const p = dialogo(h`<h2>Marcar em ${fmt(agDia, { weekday: 'long', day: '2-digit', month: '2-digit' })}</h2>
+      <label class="campo">Nome<input name="nome" list="lista-alunos" autocomplete="off" required maxlength="100"></label><datalist id="lista-alunos">${resumo.alunos.map(a => h`<option value="${a.nome}">`)}</datalist>
+      <label class="campo">WhatsApp (opcional)<input name="telefone" type="tel" maxlength="30"></label>
+      <div class="dupla"><label class="campo">Tipo<select name="tipo"><option value="personal">Personal (${duracao.personal} min)</option><option value="avaliacao">Avaliação (${duracao.avaliacao} min)</option></select></label>
+        <label class="campo">Hora<input name="hora" type="time" value="${hora}" required></label></div>
+      <div class="acoes"><button class="botao contorno" value="" formnovalidate>Cancelar</button><button class="botao cor" value="ok">Marcar</button></div>`);
+    const f = d.querySelector('form');
+    if (await p !== 'ok') return;
+    const b = campos(f), aluno = resumo.alunos.find(a => a.nome === b.nome);
+    await api('POST', 'horarios', { ...b, telefone: b.telefone || aluno?.telefone || '', dia: agDia, duracao: duracao[b.tipo] });
+    toast('Horário marcado.'); await atualizar();
+  },
+  async bloquear(hora) { await api('POST', 'horarios', { tipo: 'bloqueio', dia: agDia, hora, duracao: tela.agenda.duracao.personal }); toast('Horário bloqueado.'); await atualizar(); },
+  async desbloquear(id) { await api('DELETE', `pedidos/${id}`); toast('Horário liberado.'); await atualizar(); },
+  async desmarcar(id) {
+    if (!await confirmar('Desmarcar este horário?', 'Ele volta a ficar livre no site. A pessoa não é avisada, então combine com ela antes.', 'Desmarcar')) return;
+    await api('DELETE', `pedidos/${id}`); await atualizar();
+  },
+  copiarSegunda() {
+    const f = document.getElementById('horario');
+    for (const d of [2, 3, 4, 5]) for (const i of [0, 1]) for (const l of [0, 1]) f.elements[`h${d}.${i}.${l}`].value = f.elements[`h1.${i}.${l}`].value;
+    sujo = true;
+  },
+  maisFolga() {
+    const i = document.getElementById('nova-folga');
+    if (!i.value || i.value < hoje()) return toast('Escolha um dia a partir de hoje.', true);
+    tela.folgas = [...new Set([...tela.folgas, i.value])].sort(); i.value = ''; sujo = true;
+    document.getElementById('folgas').innerHTML = listaFolgas();
+    toast('Folga adicionada. Falta salvar os horários.');
+  },
+  menosFolga(d) { tela.folgas = tela.folgas.filter(x => x !== d); sujo = true; document.getElementById('folgas').innerHTML = listaFolgas(); },
   async tirarImagem(tipo) { if (await confirmar('Remover a imagem?', 'Ela sai do site na hora.', 'Remover')) { await api('DELETE', `imagem/${tipo}`); navegar(true); } },
   maisTreino: () => { tela.f.treinos.push(treinoVazio(tela.f.treinos.length)); redesenhar(); document.querySelector('.bloco:last-child').scrollIntoView(); },
   async menosTreino(i) {
@@ -1059,26 +1259,71 @@ return { iniciar };
 
 function ligarSite() {
 const form = document.getElementById('pedido');
-const aviso = form.querySelector('.aviso');
-const hoje = new Date();
-form.dia.min = new Date(hoje - hoje.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+const aviso = form.querySelector('.aviso'), caixa = document.getElementById('horarios'), preferencia = document.getElementById('preferencia');
+const hojeSite = new Date();
+form.dia.min = new Date(hojeSite - hojeSite.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
 
-document.addEventListener('click', e => {
-  const tipo = e.target.closest('[data-tipo]')?.dataset.tipo;
-  if (tipo) form.tipo.value = tipo;
+/* ---------- escolha de dia e hora ---------- */
+let dias = [], pagina = 0, dia = '', hora = '';
+const data = (d, op) => new Date(d + 'T12:00').toLocaleDateString('pt-BR', op);
+const tipo = () => form.tipo.value;
+const temAgenda = () => dias.some(d => d[tipo()].length);
+
+function escolherPrimeiro() {
+  const i = Math.max(0, dias.findIndex(d => d[tipo()].length));
+  dia = dias[i]?.dia ?? ''; hora = ''; pagina = Math.floor(i / 7);
+}
+function desenhar() {
+  const t = tipo(), aberta = temAgenda();
+  caixa.hidden = !aberta; preferencia.hidden = aberta;
+  form.querySelector('.botao').textContent = aberta ? 'Reservar horário' : 'Pedir horário';
+  if (!aberta) return;
+  const semana = dias.slice(pagina * 7, pagina * 7 + 7), ultima = Math.ceil(dias.length / 7) - 1;
+  const horas = dias.find(d => d.dia === dia)?.[t] ?? [];
+  const grupos = [['Manhã', '00:00', '12:00'], ['Tarde', '12:00', '18:00'], ['Noite', '18:00', '24:00']]
+    .map(([n, de, ate]) => [n, horas.filter(h => h >= de && h < ate)]).filter(g => g[1].length);
+  const op = { day: 'numeric', month: 'short' };
+  caixa.innerHTML = `<div class="semana-topo"><button type="button" class="seta" data-pagina="-1" aria-label="Dias anteriores" ${pagina ? '' : 'disabled'}>‹</button>
+      <b>${data(semana[0].dia, op)} a ${data(semana.at(-1).dia, op)}</b><button type="button" class="seta" data-pagina="1" aria-label="Próximos dias" ${pagina < ultima ? '' : 'disabled'}>›</button></div>
+    <div class="semana-dias">${semana.map(d => `<button type="button" data-dia="${d.dia}" aria-pressed="${d.dia === dia}" ${d[t].length ? '' : 'disabled'}
+      aria-label="${data(d.dia, { weekday: 'long', day: 'numeric', month: 'long' })}, ${d[t].length ? `${d[t].length} horários livres` : 'sem horário livre'}"><small>${data(d.dia, { weekday: 'short' }).slice(0, 3)}</small>${Number(d.dia.slice(8))}</button>`).join('')}</div>
+    ${grupos.length ? grupos.map(([n, l]) => `<div class="turno"><h3>${n}</h3><div class="horas">${l.map(h => `<button type="button" data-hora="${h}" aria-pressed="${h === hora}">${h}</button>`).join('')}</div></div>`).join('') : '<p>Escolha um dia para ver os horários.</p>'}`;
+}
+async function carregarAgenda() {
+  try { const r = await fetch('/api/agenda'); dias = r.ok ? (await r.json()).dias : []; } catch { dias = []; }
+  escolherPrimeiro();
+  desenhar();
+}
+caixa.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  const { pagina: p, dia: d, hora: h } = b.dataset;
+  if (p) pagina += Number(p);
+  if (d) { dia = d; hora = ''; }
+  if (h) { hora = h; aviso.hidden = true; }
+  desenhar();
+  caixa.querySelector(p ? `[data-pagina="${p}"]:not(:disabled)` : d ? `[data-dia="${d}"]` : `[data-hora="${h}"]`)?.focus();
 });
+form.addEventListener('change', e => { if (e.target.name === 'tipo') { escolherPrimeiro(); desenhar(); } });
+document.querySelectorAll('[data-tipo]').forEach(a => a.addEventListener('click', () => { form.tipo.value = a.dataset.tipo; escolherPrimeiro(); desenhar(); }));
+carregarAgenda();
 
 form.addEventListener('submit', async e => {
   e.preventDefault();
-  const botao = form.querySelector('button');
-  botao.disabled = true;
+  const botao = form.querySelector('.botao'), reserva = temAgenda();
   let msg, erro = false;
+  botao.disabled = true;
   try {
-    const r = await fetch('/api/pedidos', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.fromEntries(new FormData(form))) });
+    if (reserva && !hora) throw new Error('Escolha um dia e um horário.');
+    const b = { ...Object.fromEntries(new FormData(form)), ...(reserva && { dia, hora, periodo: '' }) };
+    const r = await fetch('/api/pedidos', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b) });
     const j = await r.json();
-    if (!r.ok) throw new Error(j.erro);
-    msg = 'Demonstração: o pedido não foi enviado de verdade. Ele aparece em Área do aluno, Ver como personal, Pedidos.';
+    if (!r.ok) { if (r.status === 409) await carregarAgenda(); throw new Error(j.erro); }
+    const quando = `${b.tipo === 'personal' ? 'Personal' : 'Avaliação física'}, ${data(b.dia || form.dia.min, { weekday: 'long', day: 'numeric', month: 'long' })}, às ${b.hora}`;
+    msg = `${reserva ? `Horário reservado: ${quando}.` : 'Pedido recebido.'} Demonstração: nada foi enviado de verdade. Veja em Área do aluno, Ver como personal, Agenda.`;
     form.reset();
+    form.tipo.value = b.tipo;
+    await carregarAgenda();
   } catch (x) {
     erro = true;
     msg = x instanceof TypeError ? 'Sem conexão. Confira a internet e tente de novo.' : x.message;
@@ -1125,14 +1370,20 @@ const limparAluno = b => {
 };
 const senhaExemplo = login => ({ login, senha: 'senha-de-exemplo' });
 
+const reservas = () => D.pedidos.filter(p => p.hora && p.dia >= Agenda.agora().dia).sort((a, b) => (a.dia + a.hora).localeCompare(b.dia + b.hora));
+
 function responder(m, caminho, b, blob) {
   const [rota, a, c] = caminho.split('/'), id = Number(a), chave = `${m} ${rota}`;
   switch (chave) {
     case 'POST senha': case 'POST sair': return {};
+    case 'GET agenda': return Agenda.publica(D.agenda, reservas());
+    case 'GET horarios': return { agenda: D.agenda, marcados: reservas() };
+    case 'PUT horarios': D.agenda = Agenda.limparAgenda(b); return {};
+    case 'POST horarios': D.pedidos.unshift({ ...Agenda.conferirManual(reservas(), b), id: ++proximo, periodo: '', mensagem: '', atendido: 1 }); return {};
     case 'POST pedidos':
       if (!b.nome?.trim()) falha('Informe o seu nome.');
       if (b.telefone.replace(/\D/g, '').length < 10) falha('Informe o telefone com DDD.');
-      D.pedidos.unshift({ ...b, id: ++proximo, atendido: 0 });
+      D.pedidos.unshift({ ...b, ...Agenda.conferirPedido(D.agenda, reservas(), b, b.tipo), id: ++proximo, atendido: 0 });
       return {};
     case 'PUT pedidos': D.pedidos.find(p => p.id === id).atendido = b.atendido ? 1 : 0; return {};
     case 'DELETE pedidos': case 'DELETE fichas': case 'DELETE avaliacoes': D[rota] = D[rota].filter(x => x.id !== id); return {};
@@ -1144,7 +1395,7 @@ function responder(m, caminho, b, blob) {
       return {};
     }
     case 'GET painel': return {
-      pedidos: [...D.pedidos].sort((x, y) => x.atendido - y.atendido || y.id - x.id),
+      pedidos: D.pedidos.filter(p => p.tipo !== 'bloqueio').sort((x, y) => x.atendido - y.atendido || y.id - x.id),
       alunos: D.alunos.map(al => {
         const d = doAluno(al.id);
         return { ...al, ultimo_treino: maior(d.registros.filter(r => r.concluido).map(r => r.data)), ultima_avaliacao: maior(d.avaliacoes.map(x => x.data)), ficha_ate: maior(d.fichas.map(f => f.fim || '9999-12-31')) };
@@ -1186,10 +1437,10 @@ function responder(m, caminho, b, blob) {
 }
 // As telas chamam fetch('/api/...') como no site de verdade; aqui a resposta vem da memória.
 const fetch = async (url, { method = 'GET', body } = {}) => {
-  let ok = true, j;
+  let ok = true, status = 200, j;
   try { j = structuredClone(responder(method, url.replace('/api/', ''), typeof body === 'string' ? JSON.parse(body) : {}, body)); }
-  catch (e) { ok = false; j = { erro: e.message }; }
-  return { ok, status: ok ? 200 : 400, json: async () => j };
+  catch (e) { ok = false; status = e.status ?? 400; j = { erro: e.message }; }
+  return { ok, status, json: async () => j };
 };
 
 /* ---------- troca entre site e app ---------- */
